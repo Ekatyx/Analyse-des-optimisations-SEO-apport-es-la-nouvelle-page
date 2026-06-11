@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Abonnement vélo domicile-travail | Vélotaf avec Lime</title>
+  <meta name="description" content="Découvrez une alternative flexible pour vos trajets domicile-travail : vélo électrique Lime, abonnement mensuel, sans achat, sans maintenance et disponible depuis l'application." />
+
+  <style>
+    :root{
+      --lime:#32D400;
+      --black:#0A0A0A;
+      --text:#1D1D1D;
+      --muted:#666;
+      --light:#F6F6F3;
+      --border:#E6E6E0;
+      --white:#FFFFFF;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--white);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+
+    .topbar{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--border);background:var(--white);position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:-1px;color:var(--black)}
+    .brand-mark{width:34px;height:34px;border:3px solid var(--black);border-radius:50%;position:relative}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--black);left:50%;top:50%;transform:translate(-50%,-50%)}
+    .brand-mark:before{width:3px;height:28px}
+    .brand-mark:after{width:28px;height:3px}
+    .main-nav{display:flex;gap:28px;font-size:14px;color:#3D3D3D;align-items:center}
+    .main-nav a:hover{color:var(--black)}
+    .right-actions{display:flex;align-items:center;gap:18px;font-size:14px}
+    .lang{color:#555}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:var(--black);border-radius:999px;padding:13px 24px;font-weight:800;font-size:15px;transition:.2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(50,212,0,.22)}
+
+    .blog-header{text-align:center;padding:68px 24px 26px;border-bottom:1px solid var(--border)}
+    .blog-title{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-4px;color:var(--black);margin-bottom:38px}
+    .blog-cats{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;font-size:14px;color:#555}
+    .blog-cats a.active{color:var(--black);font-weight:800;border-bottom:3px solid var(--lime);padding-bottom:8px}
+
+    .article{max-width:980px;margin:0 auto;padding:54px 24px 72px}
+    .meta{color:var(--muted);font-size:15px;margin-bottom:18px}
+    .meta strong{color:var(--lime);font-weight:800}
+    h1{max-width:850px;font-size:58px;line-height:1.04;letter-spacing:-2.5px;font-weight:900;color:var(--black);margin-bottom:22px}
+    .intro{max-width:720px;font-size:21px;line-height:1.55;color:#333;margin-bottom:28px}
+    .author{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+    .avatar{width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--black);display:flex;align-items:center;justify-content:center;font-weight:900}
+    .author-name{font-weight:800;font-size:15px}
+    .author-role{color:var(--muted);font-size:13px}
+
+    .hero{min-height:420px;border-radius:28px;background:linear-gradient(120deg, rgba(0,0,0,.55), rgba(0,0,0,.1)),linear-gradient(135deg, #2C2C2C, #111);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:38px;margin-bottom:54px}
+    .hero:before{content:"";position:absolute;right:-40px;top:60px;width:360px;height:360px;border:34px solid var(--lime);border-radius:50%;opacity:.9}
+    .hero:after{content:"";position:absolute;right:70px;top:170px;width:160px;height:160px;border:18px solid var(--lime);border-radius:50%;opacity:.7}
+    .hero-caption{position:relative;z-index:2;color:var(--white);max-width:520px}
+    .hero-caption span{display:inline-block;background:var(--lime);color:var(--black);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:900;margin-bottom:14px}
+    .hero-caption p{font-size:26px;font-weight:850;line-height:1.15;letter-spacing:-.8px}
+
+    .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:58px;align-items:start}
+    .content{max-width:680px}
+    .content h2{font-size:33px;line-height:1.12;letter-spacing:-1px;color:var(--black);margin:50px 0 18px}
+    .content p{font-size:18px;color:#333;margin-bottom:18px}
+    .content ul,.content ol{margin:20px 0 26px;padding-left:22px}
+    .content li{font-size:18px;margin-bottom:10px;color:#333}
+    .highlight{background:var(--light);border:1px solid var(--border);border-radius:24px;padding:28px;margin:34px 0}
+    .highlight-title{font-size:22px;font-weight:900;margin-bottom:14px;color:var(--black)}
+    .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+    .benefit{border:1px solid var(--border);border-radius:18px;padding:18px;background:#fff}
+    .benefit b{display:block;font-size:16px;margin-bottom:6px;color:var(--black)}
+    .benefit p{font-size:14px;margin:0;color:#555}
+
+    .steps{counter-reset:step;display:grid;gap:14px;margin:24px 0 32px}
+    .step{counter-increment:step;border:1px solid var(--border);border-radius:18px;padding:18px 18px 18px 64px;position:relative;background:#fff}
+    .step:before{content:counter(step);width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--black);font-weight:900;display:flex;align-items:center;justify-content:center;position:absolute;left:18px;top:18px}
+    .step b{display:block;margin-bottom:4px}
+
+    .compare{width:100%;border-collapse:collapse;overflow:hidden;border-radius:22px;margin:26px 0 34px;border:1px solid var(--border)}
+    .compare th{background:var(--black);color:#fff;padding:16px;text-align:left;font-size:15px}
+    .compare th:last-child{color:var(--lime)}
+    .compare td{border-top:1px solid var(--border);padding:15px 16px;font-size:15px;color:#333}
+    .compare td:last-child{font-weight:800;color:var(--black)}
+
+    .sidebar{position:sticky;top:100px;display:flex;flex-direction:column;gap:18px}
+    .cta-card{background:var(--black);color:#fff;border-radius:28px;padding:26px}
+    .cta-card h3{font-size:25px;line-height:1.1;margin-bottom:12px;letter-spacing:-.8px}
+    .cta-card p{color:#d7d7d7;font-size:15px;margin-bottom:20px}
+    .cta-card .btn{width:100%;margin-top:4px}
+    .mini-card{border:1px solid var(--border);border-radius:24px;padding:22px;background:#fff}
+    .mini-card h3{font-size:18px;margin-bottom:10px}
+    .mini-card p{color:#555;font-size:14px}
+
+    .route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0}
+    .route span{background:var(--light);border:1px solid var(--border);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700}
+    .faq{margin-top:60px;border-top:1px solid var(--border);padding-top:42px}
+    .faq h2{margin-top:0}
+    details{border-bottom:1px solid var(--border);padding:18px 0}
+    summary{cursor:pointer;font-size:18px;font-weight:850;color:var(--black)}
+    details p{margin-top:12px;font-size:16px;color:#555}
+
+    .final-cta{text-align:center;background:var(--lime);color:var(--black);border-radius:32px;padding:44px 28px;margin-top:62px}
+    .final-cta h2{font-size:39px;line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px}
+    .final-cta p{max-width:620px;margin:0 auto 24px;font-size:18px}
+    .final-cta .btn{background:var(--black);color:#fff}
+
+    .related{max-width:980px;margin:0 auto 70px;padding:0 24px}
+    .related h2{font-size:28px;margin-bottom:22px;letter-spacing:-.8px}
+    .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .related-card{border:1px solid var(--border);border-radius:24px;overflow:hidden;background:#fff}
+    .related-img{height:145px;background:linear-gradient(135deg, #111, #333);position:relative}
+    .related-img:after{content:"";width:110px;height:110px;border:12px solid var(--lime);border-radius:50%;position:absolute;right:24px;top:18px}
+    .related-body{padding:20px}
+    .related-cat{color:var(--lime);font-size:13px;font-weight:900;margin-bottom:8px}
+    .related-title{font-size:18px;font-weight:850;line-height:1.25}
+
+    footer{border-top:1px solid var(--border);padding:36px 48px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;color:#555;font-size:13px;background:#FAFAF7}
+    footer b{color:var(--black)}
+
+    @media(max-width:900px){
+      .topbar{padding:0 20px}
+      .main-nav{display:none}
+      .blog-title{font-size:46px;letter-spacing:-2px}
+      h1{font-size:40px;letter-spacing:-1.5px}
+      .content-grid{grid-template-columns:1fr}
+      .sidebar{position:static}
+      .benefits,.related-grid{grid-template-columns:1fr}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"Marre des transports bondés ? Passez au vélo pour vos trajets domicile-travail",
+    "description":"Une page Lime pensée pour présenter l'abonnement vélotaf, expliquer son fonctionnement et accompagner les actifs vers le téléchargement de l'application.",
+    "author":{"@type":"Organization","name":"Lime France"},
+    "publisher":{"@type":"Organization","name":"Lime"},
+    "inLanguage":"fr-FR"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"Pourquoi choisir un abonnement vélo plutôt que d'acheter un vélo électrique ?",
+        "acceptedAnswer":{"@type":"Answer","text":"L'abonnement permet de tester le vélotaf sans achat, sans maintenance, sans gestion de batterie et sans risque de vol à domicile."}
+      },
+      {
+        "@type":"Question",
+        "name":"L'abonnement Lime est-il adapté aux trajets domicile-travail ?",
+        "acceptedAnswer":{"@type":"Answer","text":"Oui, il est pensé pour les trajets réguliers et permet d'utiliser un vélo électrique pour rejoindre une gare, un bureau ou compléter un trajet en transport en commun."}
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="Lime"><span class="brand-mark" aria-hidden="true"></span><span>lime</span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#">À propos de Lime</a>
+      <a href="#">Pourquoi Lime</a>
+      <a href="#">Nos véhicules</a>
+      <a href="#">Nos villes</a>
+      <a href="#">Publicité</a>
+      <a href="#"><strong>Blog</strong></a>
+      <a href="#">Besoin d'aide ?</a>
+    </nav>
+    <div class="right-actions">
+      <span class="lang">FR</span>
+      <a href="#" class="btn">Télécharger l'app</a>
+    </div>
+  </header>
+
+  <section class="blog-header">
+    <div class="blog-title">THE LIME TIMES</div>
+    <nav class="blog-cats" aria-label="Catégories du blog">
+      <a href="#">Actualités</a>
+      <a href="#">La communauté Lime</a>
+      <a href="#">La vie chez Lime</a>
+      <a class="active" href="#">Solutions urbaines</a>
+      <a href="#">Actualités du secteur</a>
+    </nav>
+  </section>
+
+  <main>
+    <article class="article">
+      <p class="meta"><strong>Solutions urbaines</strong> · juin 2026</p>
+      <h1>Marre des transports bondés ? Passez au vélo pour vos trajets domicile-travail</h1>
+      <p class="intro">Une alternative flexible pour gagner du temps, éviter les contraintes liées à l'achat d'un vélo électrique et commencer le vélotaf directement depuis l'application Lime.</p>
+
+      <div class="author">
+        <div class="avatar">LF</div>
+        <div>
+          <div class="author-name">by Lime France</div>
+          <div class="author-role">Équipe Mobilité Urbaine</div>
+        </div>
+      </div>
+
+      <div class="hero" role="img" aria-label="Vélo électrique Lime utilisé pour un trajet domicile-travail">
+        <div class="hero-caption">
+          <span>Abonnement vélotaf</span>
+          <p>Le vélo électrique sans achat, sans maintenance et sans délai d'attente.</p>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="content">
+          <p>Entre les retards, les correspondances et les derniers mètres à pied jusqu'au bureau, les trajets domicile-travail peuvent vite devenir une contrainte. Le vélo électrique permet de reprendre la main sur son temps, sans dépendre entièrement des transports en commun.</p>
+          <p>Mais acheter un vélo électrique n'est pas toujours simple : coût d'achat, risque de vol, entretien, batterie à gérer, stationnement… C'est justement pour lever ces freins que l'abonnement Lime peut devenir une solution intéressante.</p>
+
+          <h2>Pourquoi de plus en plus d'actifs passent au vélotaf ?</h2>
+          <p>Le vélotaf consiste à utiliser le vélo pour ses trajets domicile-travail. Avec un vélo électrique, l'effort reste modéré et le trajet devient plus fluide, notamment pour les déplacements du quotidien.</p>
+
+          <div class="benefits">
+            <div class="benefit"><b>Moins de temps perdu</b><p>Une solution pratique pour les trajets courts ou le dernier kilomètre.</p></div>
+            <div class="benefit"><b>Moins de stress</b><p>Plus d'autonomie face aux retards ou aux transports bondés.</p></div>
+            <div class="benefit"><b>Plus de flexibilité</b><p>Un vélo disponible depuis l'application, selon les zones couvertes.</p></div>
+            <div class="benefit"><b>Un usage quotidien</b><p>Une formule adaptée aux personnes qui se déplacent régulièrement.</p></div>
+          </div>
+
+          <h2>Le principal frein : acheter son propre vélo électrique</h2>
+          <p>Passer au vélo peut sembler évident, mais l'achat d'un vélo électrique représente souvent un investissement important. À cela s'ajoutent les questions d'entretien, de recharge, de stockage et de sécurité.</p>
+
+          <div class="highlight">
+            <div class="highlight-title">Les freins les plus fréquents</div>
+            <ul>
+              <li>Le prix d'achat d'un vélo électrique.</li>
+              <li>Le risque de vol en gare, au bureau ou à domicile.</li>
+              <li>La maintenance et les réparations à prévoir.</li>
+              <li>La batterie à recharger et à remplacer dans le temps.</li>
+              <li>Le manque de place pour stocker le vélo.</li>
+            </ul>
+          </div>
+
+          <h2>Une alternative plus simple avec l'abonnement Lime</h2>
+          <p>Avec l'abonnement Lime, l'utilisateur peut accéder à un vélo électrique directement depuis l'application, sans acheter de vélo et sans gérer la maintenance. L'objectif est simple : faciliter le passage au vélotaf sans créer de nouvelles contraintes.</p>
+
+          <table class="compare">
+            <thead><tr><th>Achat d'un vélo électrique</th><th>Abonnement Lime</th></tr></thead>
+            <tbody>
+              <tr><td>Investissement initial élevé</td><td>Pas d'achat de vélo</td></tr>
+              <tr><td>Entretien à gérer soi-même</td><td>Maintenance assurée par Lime</td></tr>
+              <tr><td>Risque de vol à supporter</td><td>Pas de vélo personnel à stocker</td></tr>
+              <tr><td>Batterie à recharger</td><td>Véhicules gérés par les équipes Lime</td></tr>
+              <tr><td>Engagement matériel important</td><td>Solution flexible depuis l'application</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Comment fonctionne l'abonnement vélotaf ?</h2>
+          <p>Le parcours est volontairement simple afin de réduire les étapes entre l'envie d'essayer et le premier trajet.</p>
+
+          <div class="steps">
+            <div class="step"><b>Téléchargez l'application Lime</b>Créez votre compte et consultez les véhicules disponibles autour de vous.</div>
+            <div class="step"><b>Choisissez votre abonnement</b>Sélectionnez la formule adaptée à votre fréquence de déplacement.</div>
+            <div class="step"><b>Déverrouillez un vélo électrique</b>Scannez le QR code sur le guidon et commencez votre trajet.</div>
+            <div class="step"><b>Roulez puis stationnez correctement</b>Terminez votre trajet dans une zone autorisée depuis l'application.</div>
+          </div>
+
+          <h2>Une solution utile pour le dernier kilomètre</h2>
+          <p>Le vélo électrique ne remplace pas forcément tout le trajet. Il peut aussi compléter les transports en commun, par exemple pour rejoindre une gare, éviter une longue marche ou terminer son trajet jusqu'au bureau.</p>
+
+          <div class="route" aria-label="Exemple de trajet combiné">
+            <span>Domicile</span><span>Vélo</span><span>RER / métro</span><span>Vélo Lime</span><span>Bureau</span>
+          </div>
+
+          <p>Cette logique de trajet combiné répond particulièrement bien aux actifs qui veulent gagner du temps sans changer totalement leurs habitudes de mobilité.</p>
+
+          <h2>Prêt à tester le vélotaf sans acheter de vélo ?</h2>
+          <p>L'abonnement Lime permet de passer à l'action rapidement : pas de délai d'attente, pas d'achat de vélo, pas de maintenance à gérer. Il suffit de télécharger l'application et de choisir la formule adaptée à vos trajets.</p>
+
+          <section class="faq">
+            <h2>Questions fréquentes</h2>
+            <details><summary>Pourquoi choisir un abonnement plutôt qu'un achat ?</summary><p>L'abonnement permet de tester le vélotaf sans investissement important et sans gérer l'entretien, la batterie ou le risque de vol d'un vélo personnel.</p></details>
+            <details><summary>Est-ce adapté aux trajets domicile-travail ?</summary><p>Oui, notamment pour les trajets réguliers, les courtes distances et les déplacements de dernier kilomètre entre une gare, un arrêt de transport et le bureau.</p></details>
+            <details><summary>Comment commencer ?</summary><p>Il suffit de télécharger l'application Lime, de créer un compte, de consulter les abonnements disponibles et de déverrouiller un vélo électrique proche de vous.</p></details>
+          </section>
+        </div>
+
+        <aside class="sidebar" aria-label="Téléchargement de l'application Lime">
+          <div class="cta-card">
+            <h3>Essayez le vélotaf dès cette semaine</h3>
+            <p>Téléchargez l'application Lime et découvrez les formules d'abonnement disponibles.</p>
+            <a href="#" class="btn">Télécharger l'app</a>
+          </div>
+          <div class="mini-card">
+            <h3>Objectif de la page</h3>
+            <p>Capter les recherches liées à l'abonnement vélo, au vélotaf et aux trajets domicile-travail, puis orienter l'utilisateur vers l'application.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="final-cta">
+        <h2>Le vélotaf, sans les contraintes de l'achat</h2>
+        <p>Testez une nouvelle manière de vous déplacer au quotidien avec un vélo électrique disponible depuis l'application Lime.</p>
+        <a href="#" class="btn">Télécharger l'application Lime</a>
+      </section>
+    </article>
+
+    <section class="related">
+      <h2>À lire aussi</h2>
+      <div class="related-grid">
+        <a href="#" class="related-card"><div class="related-img"></div><div class="related-body"><div class="related-cat">Solutions urbaines</div><div class="related-title">Vélo électrique ou transports en commun : quelle solution choisir ?</div></div></a>
+        <a href="#" class="related-card"><div class="related-img"></div><div class="related-body"><div class="related-cat">Villes</div><div class="related-title">Location de vélos à Paris : guide des options disponibles</div></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><b>lime</b> © 2026 Lime. Tous droits réservés.</div>
+    <div>Mentions légales · Confidentialité · Conditions d'utilisation</div>
+  </footer>
+</body>
+</html>
